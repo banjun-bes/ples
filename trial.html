@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Have a Question For You... ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(223, 114, 161, 0.2);
+            max-width: 500px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        h1 {
+            color: #d12e6d;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        .gif-container {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #yesBtn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff2a65;
+        }
+        #noBtn {
+            background-color: #a0a0a0;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+        .success-screen {
+            display: none;
+        }
+        .success-screen h1 {
+            color: #2ec4b6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="gif-container" id="emojiContainer">💌</div>
+        <div class="question-screen" id="questionScreen">
+            <h1>Will you go on a date with me?</h1>
+            <p>I promise good food, great laughs, and even better company! ✨</p>
+            <div class="btn-group">
+                <button id="yesBtn" onclick="selectYes()">Yes!</button>
+                <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+            </div>
+        </div>
+        
+        <div class="success-screen" id="successScreen">
+            <h1>Yay! It's a date! ❤️</h1>
+            <p>You just made my day. Let's figure out the details together!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const successScreen = document.getElementById('successScreen');
+        const emojiContainer = document.getElementById('emojiContainer');
+        const yesBtn = document.getElementById('yesBtn');
+
+        let yesScale = 1;
+
+        function moveNoButton() {
+            // Get random positions inside viewport boundaries
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            // Switch button to absolute position so it flies around the whole screen
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Make the Yes button grow bigger every time they try to click No
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        function selectYes() {
+            questionScreen.style.display = 'none';
+            successScreen.style.display = 'block';
+            emojiContainer.innerHTML = '💖🎉🥳';
+            
+            // Optional: trigger simple background color pulse
+            document.body.style.background = 'linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%)';
+        }
+    </script>
+</body>
+</html>
